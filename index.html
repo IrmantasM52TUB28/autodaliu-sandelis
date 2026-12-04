@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17243a">
+  <meta name="description" content="Privati naudotų autodalių sandėlio apskaitos sistema">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <title>Autodalių sandėlis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">🔧</span><div><b>AUTODALIŲ SANDĖLIS</b><small>Vidinė apskaitos sistema</small></div></div>
+  <button id="logoutBtn" class="btn ghost hidden">Atsijungti</button>
+</header>
+
+<main>
+  <section id="configScreen" class="auth-card hidden">
+    <h1>Reikia prijungti duomenų bazę</h1>
+    <p>Atidaryk <code>config.js</code> ir įrašyk savo Supabase Project URL bei anon/public key. Instrukcija yra README faile.</p>
+  </section>
+
+  <section id="loginScreen" class="auth-card hidden">
+    <div class="login-symbol">🔐</div>
+    <h1>Prisijungimas</h1>
+    <p>Prisijunk prie savo privataus sandėlio.</p>
+    <form id="loginForm">
+      <label>El. paštas<input id="email" type="email" autocomplete="username" required placeholder="vardas@pastas.lt"></label>
+      <label>Slaptažodis<input id="password" type="password" autocomplete="current-password" required placeholder="Slaptažodis"></label>
+      <button class="btn primary wide" type="submit">Prisijungti</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="appScreen" class="hidden">
+    <div class="welcome-row"><div><h1>Sandėlio apžvalga</h1><p id="userLabel" class="muted"></p></div><span class="online-pill">● Prisijungta</span></div>
+    <div class="stats">
+      <article class="stat"><span>Automobilių</span><strong id="statCars">0</strong></article>
+      <article class="stat"><span>Visų detalių</span><strong id="statParts">0</strong></article>
+      <article class="stat"><span>Sandėlyje</span><strong id="statAvailable">0</strong></article>
+      <article class="stat"><span>Parduota</span><strong id="statSold">0</strong></article>
+    </div>
+
+    <nav class="tabs" aria-label="Pagrindinis meniu">
+      <button class="tab active" data-tab="partsPanel">Detalės</button>
+      <button class="tab" data-tab="carsPanel">Automobiliai</button>
+      <button class="tab" data-tab="locationsPanel">Vietos</button>
+    </nav>
+
+    <section id="partsPanel" class="panel tab-panel active">
+      <div class="section-head"><div><h2>Detalės</h2><p class="muted">Ieškok, registruok ir valdyk atsargas.</p></div><button id="addPartBtn" class="btn primary">＋ Pridėti detalę</button></div>
+      <div class="filters"><input id="partSearch" type="search" placeholder="Pavadinimas, OEM kodas, automobilis..."><select id="partStatus"><option value="all">Visos būsenos</option><option value="available">Sandėlyje</option><option value="sold">Parduotos</option></select></div>
+      <div id="partsList" class="item-list"><div class="empty">Kraunama...</div></div>
+    </section>
+
+    <section id="carsPanel" class="panel tab-panel">
+      <div class="section-head"><div><h2>Automobiliai</h2><p class="muted">Automobiliai, iš kurių išimamos dalys.</p></div><button id="addCarBtn" class="btn primary">＋ Pridėti automobilį</button></div>
+      <div id="carsList" class="item-list"></div>
+    </section>
+
+    <section id="locationsPanel" class="panel tab-panel">
+      <div class="section-head"><div><h2>Sandėlio vietos</h2><p class="muted">Pavyzdys: A-01-03 (stelažas–lentyna–dėžė).</p></div><button id="addLocationBtn" class="btn primary">＋ Pridėti vietą</button></div>
+      <div id="locationsList" class="item-list"></div>
+    </section>
+    <p id="globalMessage" class="message" aria-live="polite"></p>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="modalTitle">Naujas įrašas</h2><button id="closeModal" class="icon-btn" aria-label="Uždaryti">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="busy" class="busy hidden"><div class="spinner"></div><span>Vykdoma...</span></div>
+<footer>Privati sandėlio sistema · Duomenys saugomi Supabase</footer>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
